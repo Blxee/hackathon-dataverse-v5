@@ -8,3 +8,5 @@
   Pipeline: Before a developer shares their screen or sends a screenshot to a cloud LLM/support ticket, a fast local detector + OCR locates .env keys, tokens, internal IPs, and PII → checks sharing rules via RAG → constrained decoding outputs exact redaction coordinates and replacement tokens ({"box": [x,y,w,h], "label": "API_KEY", "action": "blur"}) applied live to the image.
 
 3. git repo history rag and agent that answer questions about a repo no matter how big
+
+4. interactive novel using rag and 3d model in godot
