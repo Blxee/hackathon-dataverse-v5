@@ -10,3 +10,5 @@
 3. git repo history rag and agent that answer questions about a repo no matter how big
 
 4. interactive novel using rag and 3d model in godot
+
+4. sql database english to sql inspector.
