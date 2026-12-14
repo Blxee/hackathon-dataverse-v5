@@ -1,0 +1,16 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+tmp/
+KIT/offline-images/bundle/
+*.aux
+*.log
+*.out
+*.toc
+live-batch.json
+batch.json
+KIT/generator-dev/keys/
+PUBLIC_VALIDATION_REPORT.json

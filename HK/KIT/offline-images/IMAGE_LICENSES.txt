@@ -1,0 +1,41 @@
+# Inventaire des licences des images
+
+Ce fichier est un inventaire technique, pas un avis juridique. Le bundle reçu conserve les notices exactes embarquées dans chaque image ; les obligations correspondant à l’usage et à la redistribution sont celles documentées dans ces notices.
+
+| Image | Version verrouillée | Licence principale déclarée | Contrôle attendu |
+|---|---|---|---|
+| Python | `3.12.11-slim` | PSF License 2.0 ; emballage Docker MIT ; composants Debian selon leurs licences | conserver toutes les notices embarquées |
+| TimescaleDB | `2.18.2-pg16` | composants Apache 2.0 et Timescale License | vérifier les composants réellement inclus |
+| MinIO | `RELEASE.2025-04-22T22-12-26Z` | AGPL-3.0 | conserver licence et offre/source correspondante si requise |
+| Prometheus | `v3.5.0` | Apache-2.0 | conserver LICENSE/NOTICE et licences des composants |
+| Grafana | `12.1.0` | AGPL-3.0-only par défaut, avec exceptions déclarées | conserver licence, exceptions et obligations de redistribution |
+| cAdvisor | `v0.49.1` | Apache-2.0 | conserver LICENSE |
+| node-exporter | `v1.8.2` | Apache-2.0 | conserver LICENSE/NOTICE |
+| postgres-exporter | `v0.15.0` | Apache-2.0 | conserver LICENSE/NOTICE |
+| blackbox-exporter | `v0.25.0` | Apache-2.0 | conserver LICENSE/NOTICE |
+
+Les quatre dernières images servent aux tableaux de bord : consommation de chaque conteneur (cAdvisor), de la machine (node-exporter), mesures lues directement dans la base (postgres-exporter) et sondes de disponibilité vues de l'extérieur (blackbox-exporter). Leurs digests sont figés par `python bundle_tool.py pin` sur un poste connecté, avant la préparation du bundle.
+
+## Procédure de conformité
+
+```text
+[ ] version et digest correspondent à images.lock.json
+[ ] notices contenues dans l’image sont extraites et archivées
+[ ] SBOM de l’image est conservé lorsqu’il est disponible
+[ ] aucune extension propriétaire ou plugin téléchargé n’est ajouté
+[ ] le bundle indique la source et la version de chaque composant
+[ ] les obligations de redistribution sont relues avant diffusion
+```
+
+Les équipes ajoutent séparément les licences de leurs propres bibliothèques, roues Python, paquets système, plugins Grafana et code source.
+
+## Sources officielles consultées avant le gel
+
+- documentation de licence Python et dépôt `docker-library/python` ;
+- fichiers `LICENSE` de TimescaleDB et de son image Docker ;
+- dépôt et licence du serveur MinIO ;
+- fichiers `LICENSE`/`NOTICE` de Prometheus ;
+- `LICENSING.md` de Grafana ;
+- fichiers `LICENSE` de cAdvisor, node-exporter, postgres-exporter et blackbox-exporter.
+
+Ces références doivent être revérifiées lors de toute modification de version. Le bundle reçu est autonome pendant toute la compétition : aucune consultation Internet n’est nécessaire pour le charger ou l’exécuter.
