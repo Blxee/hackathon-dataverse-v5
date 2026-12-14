@@ -15,7 +15,7 @@ COPY api/requirements.txt /srv/requirements.txt
 RUN pip install --no-cache-dir --no-index --find-links /wheels -r /srv/requirements.txt
 
 COPY api/app/ /srv/app/
-RUN useradd --system --uid 10001 --no-create-home hk
+RUN useradd -m --system --uid 10001 hk
 USER hk
 
 EXPOSE 8080
